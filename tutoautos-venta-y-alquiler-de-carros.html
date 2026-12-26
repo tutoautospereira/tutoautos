@@ -51,14 +51,18 @@
         backdrop-filter: blur(12px);
         border-bottom: 1px solid var(--line);
       }
-      .header-in { display: flex; align-items: center; gap: 14px; padding: 10px 0; }
-      .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; min-height: 48px; }
+      .header-in { display: flex; align-items: center; gap: 20px; padding: 10px 0; }
+      .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; min-height: 48px; flex: 0 1 auto; min-width: 0; margin-right: 6px; }
       .brand img { width: 48px; height: 48px; border-radius: 10px; object-fit: cover; }
       .brand-name { font-family: "Archivo", sans-serif; font-weight: 900; font-size: 1.3rem; letter-spacing: .02em; line-height: 1; }
       .brand-name .tuto { color: var(--red); }
       .brand-name .autos { color: var(--gold); }
       .brand-sub { font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
-      .header-nav { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+      .header-nav {
+        margin-left: auto; display: flex; align-items: center; flex: none;
+        --hb-h: 48px; --hb-pad-x: 18px; --hb-icon: 19px; --hb-font: .98rem; --hb-gap: 8px; --hb-inner: 9px;
+        gap: var(--hb-gap);
+      }
       .header-nav a.nav-link {
         text-decoration: none; font-weight: 700; font-size: .92rem; color: var(--muted);
         padding: 10px 12px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 10px;
@@ -82,35 +86,51 @@
       }
       .header-call { white-space: nowrap; }
       @media (max-width: 640px) {
-        .header-in { gap: 8px; }
-        .header-nav { gap: 6px; }
-        .header-nav .btn { padding: 10px 14px; font-size: .88rem; min-height: 44px; }
-        .brand-name { font-size: 1.08rem; }
-        .brand img { width: 40px; height: 40px; }
+        .header-in { gap: 14px; }
+        .header-nav { --hb-h: 44px; --hb-pad-x: 13px; --hb-icon: 18px; --hb-font: .88rem; --hb-gap: 7px; --hb-inner: 7px; }
+        .brand { margin-right: 2px; }
+        .brand-name { font-size: 1.05rem; }
+        .brand img { width: 38px; height: 38px; }
       }
       @media (max-width: 480px) {
-        .brand { gap: 8px; }
+        .header-in { gap: 12px; }
+        header .wrap { width: calc(100% - 24px); }
+        .brand { gap: 7px; margin-right: 0; }
         .brand-sub { display: none !important; }
-        .brand-name { font-size: .98rem; }
-        .header-nav .btn { padding: 9px 11px; font-size: .82rem; }
-        .header-nav .btn svg { width: 16px; height: 16px; }
+        .brand-name { font-size: .92rem; letter-spacing: .01em; white-space: nowrap; }
+        .brand img { width: 34px; height: 34px; }
+        .header-nav { --hb-h: 40px; --hb-pad-x: 9px; --hb-icon: 17px; --hb-font: .8rem; --hb-gap: 6px; --hb-inner: 6px; }
+      }
+      @media (max-width: 400px) {
+        .header-in { gap: 10px; }
+        .brand { gap: 6px; }
+        .brand-name { font-size: .84rem; }
+        .brand img { width: 30px; height: 30px; border-radius: 8px; }
+        .header-nav { --hb-h: 38px; --hb-pad-x: 7px; --hb-icon: 16px; --hb-font: .76rem; --hb-gap: 5px; --hb-inner: 5px; }
       }
       .btn-ghost { background: transparent; color: var(--text); border-color: var(--line); }
       .btn-ghost:hover { border-color: var(--gold); color: var(--gold-soft); }
       .btn svg { flex: none; }
       .header-icon-btn {
         display: inline-flex; align-items: center; justify-content: center; flex: none;
-        width: 44px; height: 44px; border-radius: 12px; padding: 0;
         background: transparent; color: var(--text); border: 1px solid var(--line);
+        font-family: "Archivo", sans-serif; font-weight: 800;
         cursor: pointer; transition: border-color .15s ease, color .15s ease;
       }
       .header-icon-btn:hover { border-color: var(--gold); color: var(--gold-soft); }
       .header-icon-btn:active { transform: scale(.96); }
-      @media (max-width: 480px) {
-        .header-icon-btn { width: 36px; height: 36px; border-radius: 10px; }
-        .header-icon-btn svg { width: 16px; height: 16px; }
-        .header-nav { gap: 4px; }
-        .header-nav .btn { padding: 8px 10px; }
+      /* Los 3 botones del header (Trámites, WhatsApp, Llamar): mismo alto,
+         mismo padding, mismo tamaño de icono, en una sola fila uniforme. */
+      .header-nav .btn, .header-nav .header-icon-btn {
+        height: var(--hb-h); min-height: var(--hb-h);
+        padding: 0 var(--hb-pad-x);
+        font-size: var(--hb-font);
+        border-radius: 999px;
+        gap: var(--hb-inner);
+        white-space: nowrap; flex: none; box-sizing: border-box;
+      }
+      .header-nav .btn svg, .header-nav .header-icon-btn svg {
+        width: var(--hb-icon); height: var(--hb-icon); flex: none;
       }
 
       /* ---------- Hero: portada con foto real de fondo ---------- */
