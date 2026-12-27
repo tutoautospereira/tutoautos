@@ -368,6 +368,36 @@
       .funt-actions .btn { flex: 1; min-width: 200px; min-height: 56px; }
       .funt-note { color: var(--muted); font-size: .85rem; text-align: center; margin: 0; }
 
+      /* ---------- Informe de historial gratuito ---------- */
+      .informe-band { background: var(--bg-soft); border-bottom: 1px solid var(--line); }
+      .informe-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      @media (max-width: 760px) { .informe-steps { grid-template-columns: 1fr; } }
+      .informe-step {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 22px; display: flex; flex-direction: column; gap: 10px;
+      }
+      .informe-step-head { display: flex; align-items: center; gap: 12px; }
+      .informe-step-num {
+        width: 38px; height: 38px; border-radius: 50%; flex: none;
+        background: var(--gold); color: #221a02; font-family: "Archivo", sans-serif; font-weight: 900;
+        display: grid; place-items: center; font-size: 1.05rem;
+      }
+      .informe-step h3 { margin: 0; font-size: 1.12rem; font-weight: 800; line-height: 1.25; }
+      .informe-step p { margin: 0; color: var(--muted); font-size: .95rem; flex: 1; }
+      .informe-step .btn { align-self: flex-start; margin-top: 4px; }
+      .informe-note {
+        margin-top: 20px; display: flex; gap: 12px; align-items: flex-start;
+        background: rgba(217,167,46,.09); border: 1px solid rgba(217,167,46,.5);
+        border-radius: var(--radius); padding: 18px 20px;
+        color: var(--text); font-size: .98rem; line-height: 1.55;
+      }
+      .informe-note svg { color: var(--gold); flex: none; margin-top: 2px; }
+      .informe-note strong { color: var(--gold-soft); }
+      .informe-cta { margin-top: 20px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+      .informe-cta .btn { min-height: 56px; font-size: 1.02rem; padding-inline: 28px; }
+      @media (max-width: 560px) { .informe-cta .btn { width: 100%; } }
+      .informe-fineprint { color: var(--muted); font-size: .85rem; text-align: center; margin: 0; }
+
       /* ---------- Escaneo de documentos (OCR en el propio dispositivo) ---------- */
       .scan-blocks { display: grid; gap: 16px; }
       .scan-privacy {
@@ -1158,6 +1188,75 @@
                   <p class="funt-note">Tus datos no se guardan: el documento se genera en tu propio dispositivo. Descarga el PDF y ábrelo en cualquier visor para imprimirlo.</p>
                 </form>
               </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- INFORME DE HISTORIAL GRATUITO -->
+      <div class="informe-band">
+        <section class="block" id="informe">
+          <div class="wrap">
+            <div class="sec-head">
+              <h2>Informe de historial <span class="gold">gratuito</span></h2>
+              <p>Antes de comprar un usado, revise usted mismo el historial del carro en las páginas oficiales. Sin costo y sin intermediarios: solo necesita la placa.</p>
+            </div>
+            <div class="informe-steps">
+              <article class="informe-step">
+                <div class="informe-step-head">
+                  <span class="informe-step-num" aria-hidden="true">1</span>
+                  <h3>RUNT por placa</h3>
+                </div>
+                <p>Datos del vehículo, SOAT y tecnomecánica vigentes, estado y limitaciones.</p>
+                <a class="btn btn-ghost" href="https://portalpublico.runt.gov.co/#/consulta-vehiculo/consulta/consulta-ciudadana" target="_blank" rel="noopener">
+                  Consultar
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
+              </article>
+              <article class="informe-step">
+                <div class="informe-step-head">
+                  <span class="informe-step-num" aria-hidden="true">2</span>
+                  <h3>Multas en el SIMIT</h3>
+                </div>
+                <p>Comparendos y multas pendientes del vehículo y del propietario.</p>
+                <a class="btn btn-ghost" href="https://www.fcm.org.co/simit/#/home-public" target="_blank" rel="noopener">
+                  Consultar
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
+              </article>
+              <article class="informe-step">
+                <div class="informe-step-head">
+                  <span class="informe-step-num" aria-hidden="true">3</span>
+                  <h3>Valor Fasecolda</h3>
+                </div>
+                <p>El valor comercial de referencia que usan las aseguradoras. Se busca por marca, línea y modelo (esos datos salen de la consulta del RUNT, paso 1) o por el código Fasecolda de la póliza.</p>
+                <a class="btn btn-ghost" href="https://guiadevalores.fasecolda.com" target="_blank" rel="noopener">
+                  Consultar
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
+              </article>
+              <article class="informe-step">
+                <div class="informe-step-head">
+                  <span class="informe-step-num" aria-hidden="true">4</span>
+                  <h3>Revisión técnica DIJIN — Policía</h3>
+                </div>
+                <p>La Policía verifica que los números de motor y chasis sean originales (así se detecta un carro gemeleado). Es presencial y se agenda con cita en el portal de la Policía.</p>
+                <a class="btn btn-ghost" href="https://www.policia.gov.co" target="_blank" rel="noopener">
+                  Consultar
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
+              </article>
+            </div>
+            <div class="informe-note" role="note">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+              <p style="margin:0"><strong>Lo que este informe NO muestra:</strong> los accidentes reclamados al seguro solo los ven las aseguradoras. Para eso, y para revisar el carro por debajo, le hacemos el peritaje completo antes de que compre.</p>
+            </div>
+            <div class="informe-cta">
+              <a class="btn btn-wa" href="https://wa.me/573215544246?text=Hola%20TutoAutos%2C%20quiero%20pedir%20un%20peritaje%20para%20un%20carro%20usado%20que%20estoy%20pensando%20comprar." target="_blank" rel="noopener">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24a8.22 8.22 0 0 1 8.24 8.24c0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.22-.08-.37-.12-.53.13-.16.24-.62.76-.76.94-.14.17-.29.19-.53.06-.25-.12-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.53-1.28-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.8-1.17.33-.57.33-1.07.23-1.17-.1-.1-.23-.16-.48-.28z"/></svg>
+                Pedir peritaje por WhatsApp
+              </a>
+              <p class="informe-fineprint">Consultas oficiales y gratuitas · TutoAutos no guarda sus datos</p>
             </div>
           </div>
         </section>
